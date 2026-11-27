@@ -1,48 +1,86 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
-        </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vôlei da Velha</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container-principal">
+    <!-- Cabeçalho com o título do jogo e botão para alternar tema claro/escuro -->
+    <header class="cabecalho">
+      <div class="titulo-area">
+        <h1>🏐 Vôlei da Velha</h1>
+        <p class="subtitulo">Escolha a jogada certa para conquistar a quadra!</p>
       </div>
-    </div>
+      <div class="controles-topo">
+        <button id="btn-tema" class="botao-icone" type="button" aria-label="Alternar tema claro ou escuro" title="Mudar tema">
+          🌙
+        </button>
+      </div>
+    </header>
 
-    <script src="game.js"></script>
-  </body>
+    <!-- Barra de informações: rodada atual, pontos e aviso de linha formada -->
+    <section class="placar-painel" aria-label="Placar da partida">
+      <div class="info-box">
+        <span class="info-rotulo">Rodada</span>
+        <strong id="texto-rodada">1 / 6</strong>
+      </div>
+      <div class="info-box">
+        <span class="info-rotulo">Pontos</span>
+        <strong id="texto-pontos">0</strong>
+      </div>
+      <div class="info-box">
+        <span class="info-rotulo">Linhas (Bônus)</span>
+        <strong id="texto-linhas">0</strong>
+      </div>
+    </section>
+
+    <!-- Área principal com o tabuleiro de Jogo da Velha em cima da quadra -->
+    <section class="area-jogo">
+      <div class="quadra-fundo">
+        <div class="rede-volei" aria-hidden="true"></div>
+        <div id="tabuleiro" class="tabuleiro" role="grid" aria-label="Tabuleiro do Vôlei da Velha">
+          <!-- As 9 casas serão criadas pelo JavaScript -->
+        </div>
+      </div>
+
+      <!-- Painel lateral ou inferior onde aparece o desafio de Educação Física -->
+      <aside class="painel-desafio" aria-live="polite">
+        <div id="tela-instrucao" class="estado-painel">
+          <h2>Como jogar</h2>
+          <p>Clique em qualquer <strong>espaço livre</strong> da quadra ao lado para receber um desafio de vôlei.</p>
+          <p class="dica-extra">Acerte para marcar sua bola e tente formar linhas de 3 para ganhar pontos extras!</p>
+        </div>
+
+        <div id="tela-pergunta" class="estado-painel escondido">
+          <div class="etiqueta-nivel" id="nivel-desafio">Nível 1 • Fundamentos</div>
+          <h2 id="texto-situacao">Situação de jogo...</h2>
+          <div id="lista-opcoes" class="lista-opcoes">
+            <!-- Botões de resposta serão criados aqui -->
+          </div>
+        </div>
+
+        <div id="tela-feedback" class="estado-painel escondido">
+          <h2 id="titulo-feedback">Resultado</h2>
+          <p id="explicacao-feedback">Explicação da regra...</p>
+          <button id="btn-continuar" class="botao-acao" type="button">Continuar partida</button>
+        </div>
+
+        <div id="tela-final" class="estado-painel escondido">
+          <h2>Fim de jogo! 🏆</h2>
+          <p id="resumo-final">Você concluiu as 6 rodadas!</p>
+          <div class="placar-final-destaque">
+            <span>Pontuação Total:</span>
+            <strong id="pontos-finais">0</strong>
+          </div>
+          <button id="btn-reiniciar" class="botao-acao" type="button">Jogar novamente</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>
